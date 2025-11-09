@@ -1,0 +1,17 @@
+.container{
+    max-width: 140rem;
+    padding: 2.2rem 2.4rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+ul{
+    display: flex;
+    justify-content: center;
+    gap: 3.2rem;
+}
+
+.logo-brand img{
+    width: 20rem;
+    height: 15rem;
+}
