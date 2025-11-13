@@ -1,0 +1,110 @@
+.admin-users-section {
+  padding: 4rem 2rem;
+  background-color: #f3f4f6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.admin-users-section h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d326c;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.admin-users {
+  width: 100%;
+  max-width: 1100px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.admin-users table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-users thead {
+  background-color: #346bd2;
+  color: #ffffff;
+}
+
+.admin-users th,
+.admin-users td {
+  padding: 1.2rem 1.5rem;
+  text-align: left;
+  font-size: 1.5rem;
+  color: #1f2937; /* text is now visible */
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-users th {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.admin-users tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.admin-users tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.admin-users tbody tr:hover {
+  background-color: #e0e7ff;
+  transform: scale(1.002);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Buttons */
+.admin-users td:nth-child(4),
+.admin-users td:nth-child(5) {
+  text-align: center;
+}
+
+.admin-users td button {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.admin-users td button.edit-btn {
+  background-color: #2563eb;
+}
+
+.admin-users td button.delete-btn {
+  background-color: #dc2626;
+}
+
+.admin-users td button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-users-section {
+    padding: 2rem 1rem;
+  }
+
+  .admin-users table {
+    font-size: 0.9rem;
+  }
+
+  .admin-users th,
+  .admin-users td {
+    padding: 0.8rem 1rem;
+  }
+}

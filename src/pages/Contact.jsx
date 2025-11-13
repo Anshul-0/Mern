@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {useAuth} from "../store/auth";
+import {toast} from "react-toastify";
 
 export const Contact = () => {
   const [contact, setContact] = useState({
@@ -50,7 +51,7 @@ export const Contact = () => {
         console.log("res from server", res_data);
         storeTokenInLS(res_data.token);
         setContact({ username: "", email: "", message: "" });
-        alert("Message sent successfully");
+        toast.success("Message sent successfully");
         setContact({ message: "" });
       }
 
@@ -80,6 +81,7 @@ export const Contact = () => {
               <div>
                 <label htmlFor="text">username</label>
                 <input
+                className="anshul"
                   type="username"
                   name="username"
                   placeholder="username"
@@ -93,6 +95,7 @@ export const Contact = () => {
               <div>
                 <label htmlFor="email">email</label>
                 <input
+                className="anshul"
                   type="email"
                   name="email"
                   placeholder="email"
@@ -106,6 +109,7 @@ export const Contact = () => {
               <div>
                 <label htmlFor="message">Message</label>
                 <textarea
+                className="meassage"
                   name="message"
                   id="message"
                   autoComplete="off"
@@ -116,7 +120,7 @@ export const Contact = () => {
                 ></textarea>
               </div>
               <br />
-              <button type="submit">Submit</button>
+              <button className="btn" type="submit">Submit</button>
             </form>
           </section>
         </div>

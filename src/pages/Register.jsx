@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {useAuth} from "../store/auth.jsx";
+import { useAuth } from "../store/auth.jsx";
+import {toast} from 'react-toastify';
 
 export const Register = () => {
-
   const navigate = useNavigate();
-  const {storeTokenInLS} = useAuth(); 
+  const { storeTokenInLS } = useAuth();
 
   const [user, setUser] = useState({
     username: "",
@@ -36,16 +36,18 @@ export const Register = () => {
         body: JSON.stringify(user),
       });
 
+      const res_data = await response.json();
+      console.log("res from server", res_data.extraDetails);
+
       if (response.ok) {
-        const res_data = await response.json();
-        console.log("res from server", res_data);
+        toast.success("Registration successful");
         //stored the token in local storage
         storeTokenInLS(res_data.token);
         setUser({ username: "", email: "", phone: "", password: "" });
         navigate("/login");
+      }else{
+        toast.error(res_data.extraDetails ? res_data.extraDetails : res_data.message);
       }
-
-      console.log(response);
     } catch (error) {
       console.log("error occured during registration", error);
     }

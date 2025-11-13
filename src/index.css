@@ -58,6 +58,14 @@ li{
     list-style: none;
 }
 
+.Toastify__toast-body.toastBody{
+  font-family: "Atlas Grotesk web",Arial, Helvetica, sans-serif;
+  font-size: 1.7rem;
+}
+
+
+/* layout rule */
+
 .container{
     max-width: 140rem;
     padding: 4rem 2.4rem;
@@ -234,9 +242,14 @@ a.active{
             display: flex;
             flex-direction: column;
             gap: 3.2rem;
+
+            & .btn{
+              font-size: 1.5rem;
+            }
         }
         & label{
             display: block;
+            font-size: 1.5rem;
             margin-bottom: 1.2rem;
             text-transform: capitalize;
         }
@@ -245,6 +258,10 @@ a.active{
         textarea{
             width: 80%;
             padding: 0.2rem 0.6rem;
+        }
+        & input,
+        textarea .anshul{
+            height: 4rem;
         }
     }
 }
@@ -478,6 +495,66 @@ a.active{
   }
 }
 
+/**--------------------
+Admin user
+-----------------------**/
+
+
+
+/* body tr{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(10rem, 1fr));
+  align-items: center;
+  box-shadow: 0 0.3rem 0 grey;
+  margin-bottom: 10px;
+  border-bottom: 4px solid transparent;
+  color: var(--bg-color);
+
+  &:last-child{
+    box-shadow: none;
+  }
+}
+
+.updateLink{
+  background: #cff6dd;
+  color: #1fa750;
+  border-radius: 3rem;
+  padding: 1rem 4rem;
+  -webkit-border-radius: 3rem;
+  -moz-border-radius: 3rem;
+  -ms-border-radius: 3rem;
+  -o-border-radius: 3rem;
+
+  &:hover{
+    color: #cff6dd;
+    background: #1fa750;
+    font-weight: bold;
+  }
+}
+
+.admin-section-form{
+  background-color: var(--bg-color);
+  max-width: 60rem;
+  padding: 0 10rem;
+  color: var(--dark-color);
+  margin-left: 10rem;
+
+  & div{
+    display: grid;
+
+    & input {
+      background-color: var(--helper-color);
+      border: none;
+      padding: 1.4rem 0rem 1.4rem 2rem;
+      color: var(--dark-color);
+    }
+    & input, 
+    button {
+      max-width:30rem;
+    }
+  }
+} */
+
 
 /** -----------------------
 ** media query section css
@@ -525,3 +602,111 @@ a.active{
     }
   }
 }
+
+/************************************
+**  ADMIN CONTACTS PAGE  (GLOBAL)
+*************************************/
+
+/* Full black background for admin contacts section */
+.admin-contacts-section {
+  background-color: #000 !important;
+  min-height: 100vh;
+  padding: 3rem 0;
+  color: #fff;
+  text-align: center;
+}
+
+/* Admin heading */
+.admin-contacts-section h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-decoration: underline;
+  color: #e5e5ff;
+  letter-spacing: 1px;
+}
+
+/* Remove background of global .container ONLY inside this section */
+.admin-contacts-section .container {
+  background-color: transparent !important;
+}
+
+/* Grid layout for cards */
+.admin-users {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 0 2rem 4rem;
+  background-color: transparent !important;
+}
+
+/* Blue Contact Cards */
+.admin-users > div {
+  background-color: #1e3a8a; /* Blue card */
+  padding: 1.8rem;
+  border-radius: 15px;
+  border: 1px solid #3b5bcc;
+  box-shadow: 0px 0px 10px rgba(30, 58, 138, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+/* Hover glow */
+.admin-users > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 0px 18px rgba(96, 165, 250, 0.7);
+}
+
+/* Each row of data */
+.admin-users > div > div {
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+/* h5 labels */
+.admin-users h5 {
+  margin: 0;
+  padding: 0;
+  min-width: 90px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #c7d2fe;
+  text-decoration: underline;
+}
+
+/* Values */
+.admin-users > div > div span,
+.admin-users > div > div p {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #e8e8ff;
+}
+
+/* Delete Button */
+.admin-users .btn {
+  margin-top: 1rem;
+  padding: 0.8rem 1.8rem;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.admin-users .btn:hover {
+  background-color: #dc2626;
+  transform: translateY(-2px);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .admin-users {
+    grid-template-columns: 1fr;
+  }
+}
+
+

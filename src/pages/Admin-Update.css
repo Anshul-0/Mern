@@ -1,0 +1,76 @@
+/* Main section wrapper */
+.section-contact {
+  padding: 4rem 0;
+  color: #fff;
+  background-color: #0d0d0d;
+  min-height: 100vh;
+}
+
+/* Page heading */
+.section-contact .main-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-decoration: underline;
+  color: #e5e5ff;
+  letter-spacing: 1px;
+}
+
+/* Grid structure */
+.grid-two-cols {
+  display: flex;
+  justify-content: center;
+}
+
+/* Form container */
+.section-form {
+  width: 50%;
+  background-color: #111;
+  padding: 2.5rem;
+  border-radius: 10px;
+}
+
+/* Label styles */
+.section-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  text-transform: capitalize;
+  font-size: 1.1rem;
+  color: #dcdcdc;
+}
+
+/* Input boxes */
+.section-form input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background-color: #1a1a1a;
+  color: #fff;
+  margin-bottom: 1.8rem;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.section-form input:focus {
+  border-color: #6a5acd;
+  outline: none;
+  background-color: #1f1f1f;
+}
+
+/* Update Button */
+.section-form button {
+  padding: 0.8rem 2rem;
+  background-color: #6a5acd;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.section-form button:hover {
+  background-color: #5b4cc7;
+  transform: translateY(-2px);
+}

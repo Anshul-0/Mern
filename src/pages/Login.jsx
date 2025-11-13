@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {useAuth} from "../store/auth.jsx";
+import {toast} from 'react-toastify';
 
 export const Login = () => {
 
@@ -34,17 +35,19 @@ export const Login = () => {
         body: JSON.stringify(user),
       });
 
+      const res_data = await response.json();
+      console.log("res from server", res_data);
       if (response.ok) {
-        alert("login successful");
-        const res_data = await response.json();
+        toast.success("login successful"); 
         storeTokenInLS(res_data.token);
         setUser({ username: "", email: "", phone: "", password: "" });
         navigate("/");
+      }else{
+        toast.error(res_data.extraDetails ? res_data.extraDetails : res_data.message);
       }
       console.log(response);
     } catch (error) {
-      console.log("error occured during registration", error);
-      alert("Invalid credentials, please try again");
+      console.log("error occured during login", error);
     }
   };
 

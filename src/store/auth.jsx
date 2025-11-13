@@ -8,9 +8,11 @@ export const AuthProvider = ({children}) => {
     const [token, setToken] = useState(localStorage.getItem("token"));
     const [user, setUser] = useState();
     const [services, setServices] = useState();
+    const authorizationToken = `Bearer ${token}`;
 
 
     const storeTokenInLS = (serverToken) => {
+        setToken(serverToken);
         return localStorage.setItem("token", serverToken);
     };
 
@@ -30,7 +32,7 @@ export const AuthProvider = ({children}) => {
                 {
                     method: "GET",
                     headers : {
-                        Authorization : `Bearer ${token}`,
+                        Authorization : authorizationToken,
                     }
                 }
               );  
@@ -67,7 +69,7 @@ export const AuthProvider = ({children}) => {
         getServices();
         userAuthentication();
      }, [])
-    return <AuthContext.Provider value = {{isLoggedIn,storeTokenInLS,LogoutUser, user, services}}>
+    return <AuthContext.Provider value = {{isLoggedIn,storeTokenInLS,LogoutUser, user, services, authorizationToken}}>
         {children}
     </AuthContext.Provider>
 }
